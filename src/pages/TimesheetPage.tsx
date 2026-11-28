@@ -13,7 +13,11 @@ import { AttendanceStatus, ProjectSite, TimesheetEntry } from "../types/timeshee
 import { User, Calendar, Clock, MessageSquare, CheckCircle, CheckCircle2, ShieldCheck, RefreshCw } from "lucide-react";
 
 function todayString() {
-  return new Date().toISOString().split("T")[0];
+  const d = new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
 }
 
 export default function TimesheetPage() {
@@ -47,9 +51,9 @@ export default function TimesheetPage() {
     fetchProjects().then((data) => {
       if (data.length > 0) {
         setProjects(data);
-        if (!projectCode) setProjectCode(data[0].code);
+        setProjectCode((prev) => prev || data[0].code);
       } else {
-        if (!projectCode) setProjectCode(FALLBACK_PROJECTS[0].code);
+        setProjectCode((prev) => prev || FALLBACK_PROJECTS[0].code);
       }
       setLoadingProjects(false);
     });
@@ -74,8 +78,11 @@ export default function TimesheetPage() {
       setAttendanceStatus(found.attendanceStatus as AttendanceStatus);
       if (found.projectCode) setProjectCode(found.projectCode);
       setRegularHrs(Number(found.regularHrs) || 0);
-      setNormalOt(Number(found.normalOt) || 0);
-      setHolidayOt(Number(found.holidayOt) || 0);
+      const norm = Number(found.normalOt) || 0;
+      const hol = Number(found.holidayOt) || 0;
+      const totOt = Number(found.totalOt) || 0;
+      setNormalOt(norm === 0 && hol === 0 && totOt > 0 ? totOt : norm);
+      setHolidayOt(hol);
       setRemarks(found.remarks || "");
     } else {
       setExistingRecord(null);

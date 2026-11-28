@@ -64,9 +64,17 @@ export default function HomePage() {
 
         <div className="relative z-10 flex flex-col items-center">
           {/* Avatar */}
-          <div className="w-20 h-20 rounded-full border-4 border-white/80 shadow-xl bg-[#17528e] flex items-center justify-center mb-3">
-            <span className="text-2xl font-black text-white tracking-tight">{initials}</span>
-          </div>
+          {user?.profileImage ? (
+            <img
+              src={user.profileImage}
+              alt={user.name || "Profile"}
+              className="w-20 h-20 rounded-full border-4 border-white/80 shadow-xl object-cover mb-3"
+            />
+          ) : (
+            <div className="w-20 h-20 rounded-full border-4 border-white/80 shadow-xl bg-[#17528e] flex items-center justify-center mb-3">
+              <span className="text-2xl font-black text-white tracking-tight">{initials}</span>
+            </div>
+          )}
 
           {/* Name */}
           <h2 className="text-base font-bold tracking-wide uppercase drop-shadow-sm">

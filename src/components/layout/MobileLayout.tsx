@@ -239,9 +239,17 @@ export default function MobileLayout({
 
               {/* User Profile Card inside Drawer */}
               <div className="flex items-center gap-3 pt-2 border-t border-white/10">
-                <div className="w-11 h-11 rounded-full bg-blue-800 border-2 border-white/50 flex items-center justify-center text-white font-black text-sm shadow-inner flex-shrink-0">
-                  {initials}
-                </div>
+                {user?.profileImage ? (
+                  <img
+                    src={user.profileImage}
+                    alt={user.name || "Profile"}
+                    className="w-11 h-11 rounded-full object-cover border-2 border-white/50 shadow-inner flex-shrink-0"
+                  />
+                ) : (
+                  <div className="w-11 h-11 rounded-full bg-blue-800 border-2 border-white/50 flex items-center justify-center text-white font-black text-sm shadow-inner flex-shrink-0">
+                    {initials}
+                  </div>
+                )}
                 <div className="min-w-0 flex-1">
                   <p className="text-xs font-bold text-white truncate">
                     {user?.name || "Field User"}
