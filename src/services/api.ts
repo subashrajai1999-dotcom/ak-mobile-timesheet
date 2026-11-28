@@ -49,7 +49,7 @@ export function isLoggedIn(): boolean {
 
 export async function loginApi(email: string, password: string): Promise<AuthUser> {
   const res = await api.post("/auth/login", { email, password });
-  // Backend returns { token, user: { id, name, email, role, phone } }
+  // Backend returns { token, user: { id, name, email, role, phone, profileImage } }
   const data = res.data;
   const user: AuthUser = {
     id: data.user?.id || data.id || "",
@@ -57,9 +57,22 @@ export async function loginApi(email: string, password: string): Promise<AuthUse
     email: data.user?.email || data.email || email,
     role: data.user?.role || data.role || "SUPERVISOR",
     phone: data.user?.phone || data.phone || "",
+    profileImage: data.user?.profileImage || null,
     token: data.token,
   };
   return user;
+}
+
+// ─── API: Refresh user profile (for updated profileImage) ────────────────────
+export async function fetchMyProfile(): Promise<Partial<AuthUser>> {
+  const user = getAuth();
+  if (!user?.id) return {};
+  const res = await api.get(`/users/${user.id}`);
+  return {
+    profileImage: res.data?.profileImage || null,
+    name: res.data?.name || user.name,
+    phone: res.data?.phone || user.phone,
+  };
 }
 
 // ─── API: Projects ─────────────────────────────────────────────────────────────

@@ -6,6 +6,7 @@ export interface AuthUser {
   email: string;
   role: string;
   phone?: string;
+  profileImage?: string | null; // Base64 data URI from backend
   token: string;
 }
 
